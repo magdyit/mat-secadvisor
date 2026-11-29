@@ -488,7 +488,9 @@ jobs:
   web:
     needs: plan
     if: needs.plan.outputs.web != '[]'
-    runs-on: ubuntu-latest
+    # ubuntu-latest now resolves to 24.04+ where Playwright has no browser dependency set
+    # ("Cannot install dependencies for ubuntu26.04-x64"): pin the runner to a supported image.
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
